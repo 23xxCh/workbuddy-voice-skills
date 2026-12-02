@@ -15,6 +15,7 @@
 | [deepseek-audio](deepseek-audio/) | DeepSeek 语音能力统一客户端（TTS stella女/tide男 / ASR） | ✅ 2 项全部实测可用 |
 | [unisound-audio](unisound-audio/) | 云知声 Unisound MaaS 语音能力统一客户端（同步 TTS / 一句话 ASR / 异步长音频转写带说话人分离 / 声音克隆 / 音色设计 / 系统音色表，纯标准库 WebSocket） | ✅ 6 项全部实测可用 |
 | [minimax-audio](minimax-audio/) | MiniMax 海螺语音能力统一客户端（TTS speech-2.8 / ASR 说话人分离+字幕 / 声音克隆 / 音色设计 / 音色列表 / 文件上传） | ✅ TTS/ASR/voices/upload 实测可用；clone/design 返回 2061（token plan 套餐不含该能力，需换按次计费 Key） |
+| [rime-audio](rime-audio/) | Rime 语音能力统一客户端（TTS Coda 旗舰 313 音色/Mist v3 低延迟 / ASR 13 语种含中文+热词 / 音色列表 / OOV 词汇检查 / 文本规范化） | ✅ 5 项全部实测可用 |
 
 ## 目录结构规范
 
@@ -31,7 +32,7 @@ skill-name/
 - **API Key 绝不提交到仓库**。已通过 `.gitignore` 忽略所有 `config.json`。
 - 使用前将 `scripts/config.example.json` 复制为 `scripts/config.json` 并填入自己的 Key，
   或通过 `--api-key` 参数传入。
-- doubao-voice 环境变量：`DOUBAO_VOICE_API_KEY`；mimo-audio 环境变量：`MIMO_API_KEY`；moss-audio 环境变量：`MOSS_API_KEY`；bailian-audio 环境变量：`DASHSCOPE_API_KEY`；elevenlabs-audio 环境变量：`ELEVENLABS_API_KEY`；stepfun-audio 环境变量：`STEPFUN_API_KEY`；deepseek-audio 环境变量：`DEEPSEEK_API_KEY`；unisound-audio 环境变量：`UNISOUND_API_KEY`；minimax-audio 环境变量：`MINIMAX_API_KEY`。
+- doubao-voice 环境变量：`DOUBAO_VOICE_API_KEY`；mimo-audio 环境变量：`MIMO_API_KEY`；moss-audio 环境变量：`MOSS_API_KEY`；bailian-audio 环境变量：`DASHSCOPE_API_KEY`；elevenlabs-audio 环境变量：`ELEVENLABS_API_KEY`；stepfun-audio 环境变量：`STEPFUN_API_KEY`；deepseek-audio 环境变量：`DEEPSEEK_API_KEY`；unisound-audio 环境变量：`UNISOUND_API_KEY`；minimax-audio 环境变量：`MINIMAX_API_KEY`；rime-audio 环境变量：`RIME_API_KEY`。
 
 ## 使用
 
