@@ -205,6 +205,7 @@ prompt 不要写真实姓名/艺人姓名，会被风控拦截。
 | TTS/设计/克隆余额不足 | `base_resp.status_code=1008`，HTTP 200 |
 | ASR 余额不足 | HTTP 402，`error.type=insufficient_balance_error` |
 | 参数错误 | `base_resp.status_code=2013 invalid params` |
+| 套餐不支持该能力 | `base_resp.status_code=2061 your current token plan not support model, <能力>`（token plan Key 常不支持 voice_clone / voice_design，需换按次计费 Key） |
 | 鉴权失败 | HTTP 401 / `2049 invalid api key` |
 | ASR 音频 >500 秒 | HTTP 400 bad_request_error |
 | ASR 请求 >50MB | HTTP 413 |

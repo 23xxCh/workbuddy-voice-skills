@@ -73,6 +73,8 @@ def check_resp(d):
     msg = br.get("status_msg", "")
     if code == 1008:
         fail("API Key 余额不足（1008 insufficient balance）——key 有效，请到 MiniMax 控制台充值或购买资源包后重试")
+    if code == 2061:
+        fail("当前 Key 的套餐不支持该能力（2061 token plan not support）——声音克隆/音色设计等能力通常不含在 token plan 套餐内，请换用按次计费的 Key 或在 MiniMax 控制台开通对应能力")
     if code != 0:
         fail("业务错误 %s: %s" % (code, msg))
     return d

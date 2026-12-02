@@ -8,14 +8,17 @@ agent_created: true
 
 一个脚本 `scripts/minimax_audio.py` 封装 MiniMax 海螺语音 **6 个能力**，纯标准库零依赖。
 
-## ⚠️ 当前 Key 状态（重要）
+## ✅ 当前 Key 实测状态（重要）
 
-当前预置的 API Key **鉴权有效但余额不足**：
-- 免费接口（`voices` 音色列表、`upload` 文件上传）✅ 实测可用
-- 生成/识别接口（`tts` / `asr` / `clone` / `design`）返回 `1008 insufficient balance` / HTTP 402，**需要到 MiniMax 控制台充值或购买资源包后才能出音频**
-- 脚本已内置友好提示，遇到余额不足会明确告知，不会报晦涩错误
+当前预置 Key 已用真实请求实测（2026-12）：
+- `tts` 语音合成 ✅ 可用（speech-2.8-hd，实测输出 96KB/5.9s 音频）
+- `asr` 语音识别 ✅ 可用（verbose_json 说话人分离，中文识别准确）
+- `voices` 音色列表 ✅ 可用（327 个系统音色）
+- `upload` 文件上传 ✅ 可用（返回 file_id）
+- `clone` 声音克隆 ⚠️ 上传样本成功，但建模接口报 `2061`：`your current token plan not support model, voice_clone`
+- `design` 音色设计 ⚠️ 报 `2061`：`your current token plan not support model, preview_text`
 
-换一个有余额的 Key（改 `scripts/config.json` 或用 `--api-key`）即可正常使用全部能力。接口路径、参数、鉴权均已验证正确。
+**说明**：`2061` 是当前 Key 的 token plan 套餐权限限制，非脚本或参数问题（换 speech-2.8-hd/02-hd/2.6-hd、合法 voice_id 均复现）。这是**按量计费（token plan）Key 与按次计费 Key 的能力差异**——克隆/设计通常需要开通对应能力或使用按次计费套餐。脚本已内置 2061 友好提示。接口路径、参数、鉴权均已验证正确，换有对应权限的 Key（改 `scripts/config.json` 或用 `--api-key`）即可用全部能力。
 
 ## 何时使用
 
@@ -94,6 +97,7 @@ python scripts/minimax_audio.py upload --file sample.mp3 --purpose voice_clone
 
 1. **音频是 hex 编码，不是 base64**：TTS 的 `data.audio` 和音色设计的 `trial_audio` 都是十六进制字符串，脚本用 `bytes.fromhex()` 解码。
 2. **余额不足有两种表现**：TTS/设计/克隆走 `base_resp.status_code=1008`（HTTP 200），ASR 走 HTTP 402 + OpenAI 风格错误体 `insufficient_balance_error`。脚本两种都识别并给友好提示。
+2b. **套餐权限 2061**：token plan（按量计费）Key 不支持 `clone` 建模和 `design` 音色设计，报 `2061 your current token plan not support model, <能力>`；与余额无关，需换按次计费 Key 或开通对应能力。脚本已识别并给友好提示。
 3. **国内版 vs 国际版**：`api.minimax.cn`（国内）和 `api.minimax.io`（国际）是两套账号体系，国内 key 打国际版报 `2049 invalid api key`。本 skill 固定国内版。
 4. **get_voice 要传 `{"voice_type":"all"}`**：空 `{}` 会报 `2013 invalid params`。
 5. **ASR 单次音频 ≤500 秒 / ≤50MB**：超长会 400/413，不支持裸 PCM；建议单声道 16k 或 mp3/aac/opus。
