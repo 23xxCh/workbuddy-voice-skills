@@ -11,29 +11,38 @@
 
 ---
 
-## 快速开始（3 步）
+## 快速开始
 
-**1. 获取仓库**
+### 方式一：一行命令安装（推荐，直接发给 Agent 也能用）
+
+把下面任意一条命令发给你的 Agent，或自己执行，即可把 skill 装到 `~/.workbuddy/skills/`：
+
+```bash
+# macOS / Linux / Git Bash —— 安装全部 11 个
+curl -fsSL https://raw.githubusercontent.com/23xxCh/workbuddy-voice-skills/master/install.sh | bash -s -- --all
+
+# 只装指定的几个
+curl -fsSL https://raw.githubusercontent.com/23xxCh/workbuddy-voice-skills/master/install.sh | bash -s -- doubao-voice rime-audio
+```
+
+```powershell
+# Windows PowerShell —— 安装全部 11 个
+irm https://raw.githubusercontent.com/23xxCh/workbuddy-voice-skills/master/install.ps1 | iex
+
+# 只装指定的几个（用环境变量传参）
+$env:WB_SKILLS="doubao-voice,rime-audio"; irm https://raw.githubusercontent.com/23xxCh/workbuddy-voice-skills/master/install.ps1 | iex
+```
+
+脚本只需 `curl + tar`（Unix）或 PowerShell（Windows），无需 git；已安装的 skill 默认跳过，`--force` / `-Force` 覆盖时会保留你已有的 `config.json`（Key 不丢）。自定义目录用环境变量 `WORKBUDDY_SKILLS_DIR`，其它选项见 `bash install.sh --help` / `install.ps1 -List`。
+
+### 方式二：手动 git clone
 
 ```bash
 git clone https://github.com/23xxCh/workbuddy-voice-skills.git
-```
-
-**2. 安装 Skill**
-
-把需要的 skill 目录放到 WorkBuddy（或兼容 Agent）的 skills 目录下：
-
-```bash
-# macOS / Linux
 cp -r workbuddy-voice-skills/<skill-name> ~/.workbuddy/skills/
-
-# Windows（PowerShell）
-Copy-Item -Recurse workbuddy-voice-skills\<skill-name> $env:USERPROFILE\.workbuddy\skills\
 ```
 
-例如只想要豆包语音：`cp -r workbuddy-voice-skills/doubao-voice ~/.workbuddy/skills/`。放好后重启 Agent，它会自动读取 `SKILL.md` 并在合适时机调用。
-
-**3. 配置 API Key**（二选一）
+### 配置 API Key（二选一，装完后做）
 
 ```bash
 # 方式 A：复制模板填 Key（推荐）
