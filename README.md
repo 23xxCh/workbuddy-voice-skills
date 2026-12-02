@@ -16,7 +16,7 @@
 **1. 获取仓库**
 
 ```bash
-git clone https://github.com/23xxCh/workbuddy-skills.git
+git clone https://github.com/23xxCh/workbuddy-voice-skills.git
 ```
 
 **2. 安装 Skill**
@@ -25,13 +25,13 @@ git clone https://github.com/23xxCh/workbuddy-skills.git
 
 ```bash
 # macOS / Linux
-cp -r workbuddy-skills/<skill-name> ~/.workbuddy/skills/
+cp -r workbuddy-voice-skills/<skill-name> ~/.workbuddy/skills/
 
 # Windows（PowerShell）
-Copy-Item -Recurse workbuddy-skills\<skill-name> $env:USERPROFILE\.workbuddy\skills\
+Copy-Item -Recurse workbuddy-voice-skills\<skill-name> $env:USERPROFILE\.workbuddy\skills\
 ```
 
-例如只想要豆包语音：`cp -r workbuddy-skills/doubao-voice ~/.workbuddy/skills/`。放好后重启 Agent，它会自动读取 `SKILL.md` 并在合适时机调用。
+例如只想要豆包语音：`cp -r workbuddy-voice-skills/doubao-voice ~/.workbuddy/skills/`。放好后重启 Agent，它会自动读取 `SKILL.md` 并在合适时机调用。
 
 **3. 配置 API Key**（二选一）
 
