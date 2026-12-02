@@ -10,6 +10,9 @@
 | [mimo-audio](mimo-audio/) | 小米 MiMo 音频能力统一客户端（TTS 2.5 预置音色 / ASR 语音识别 / 音色克隆 / 音色设计） | ✅ 4 项全部实测可用 |
 | [moss-audio](moss-audio/) | 模思 MOSS 音频能力统一客户端（单人 TTS / 音色库 / 音色克隆 / 音色设计 / 转写 ASR / 多人对话 TTSD） | ✅ 6 项全部实测可用 |
 | [bailian-audio](bailian-audio/) | 阿里云百炼语音能力统一客户端（Qwen-Audio-TTS / ASR / Qwen-Omni 语音对话 S2S / 音色复刻 / 音色设计 / 音色列表） | ✅ 6 项全部实测可用 |
+| [elevenlabs-audio](elevenlabs-audio/) | ElevenLabs 语音能力统一客户端（STT scribe_v3 / TTS / 音色克隆 / 音色列表 / 模型列表） | ✅ STT/TTS 实测可用，voices/models 缺读权限 |
+| [stepfun-audio](stepfun-audio/) | 阶跃星辰 StepFun 语音能力统一客户端（TTS 情绪风格标签 / ASR / 音色复刻 / 音色表） | ✅ TTS/ASR 实测可用 |
+| [deepseek-audio](deepseek-audio/) | DeepSeek 语音能力统一客户端（TTS stella女/tide男 / ASR） | ✅ 2 项全部实测可用 |
 
 ## 目录结构规范
 
@@ -26,7 +29,7 @@ skill-name/
 - **API Key 绝不提交到仓库**。已通过 `.gitignore` 忽略所有 `config.json`。
 - 使用前将 `scripts/config.example.json` 复制为 `scripts/config.json` 并填入自己的 Key，
   或通过 `--api-key` 参数传入。
-- doubao-voice 环境变量：`DOUBAO_VOICE_API_KEY`；mimo-audio 环境变量：`MIMO_API_KEY`；moss-audio 环境变量：`MOSS_API_KEY`；bailian-audio 环境变量：`DASHSCOPE_API_KEY`。
+- doubao-voice 环境变量：`DOUBAO_VOICE_API_KEY`；mimo-audio 环境变量：`MIMO_API_KEY`；moss-audio 环境变量：`MOSS_API_KEY`；bailian-audio 环境变量：`DASHSCOPE_API_KEY`；elevenlabs-audio 环境变量：`ELEVENLABS_API_KEY`；stepfun-audio 环境变量：`STEPFUN_API_KEY`；deepseek-audio 环境变量：`DEEPSEEK_API_KEY`。
 
 ## 使用
 
