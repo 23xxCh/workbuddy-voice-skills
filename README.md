@@ -1,0 +1,29 @@
+# WorkBuddy Skills
+
+集中存放 WorkBuddy 自定义 Skill 的仓库。每个 skill 一个独立目录，遵循 skill-creator 规范结构。
+
+## Skills 清单
+
+| Skill | 说明 | 状态 |
+|---|---|---|
+| [doubao-voice](doubao-voice/) | 火山引擎「豆包语音」全系列能力统一客户端（TTS 3.0 / 音色库 / ASR / 翻译 / 播客 / 复刻 / 设计 / 查询 / 同传 / 实时语音） | ✅ 10 项中 9 项实测可用 |
+
+## 目录结构规范
+
+```
+skill-name/
+├── SKILL.md              # 必需：frontmatter + 使用说明
+├── scripts/              # 可执行脚本
+├── references/           # 按需加载的参考文档
+└── assets/               # 输出类素材（可选）
+```
+
+## 安全提示
+
+- **API Key 绝不提交到仓库**。已通过 `.gitignore` 忽略所有 `config.json`。
+- 使用前将 `scripts/config.example.json` 复制为 `scripts/config.json` 并填入自己的 Key，
+  或设置环境变量 `DOUBAO_VOICE_API_KEY`，或通过 `--api-key` 参数传入。
+
+## 使用
+
+将某个 skill 目录放到 `~/.workbuddy/skills/` 下即可在 WorkBuddy 中直接调用。
