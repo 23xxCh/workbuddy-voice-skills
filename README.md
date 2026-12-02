@@ -8,6 +8,7 @@
 |---|---|---|
 | [doubao-voice](doubao-voice/) | 火山引擎「豆包语音」全系列能力统一客户端（TTS 3.0 / 音色库 / ASR / 翻译 / 播客 / 复刻 / 设计 / 查询 / 同传 / 实时语音） | ✅ 10 项中 9 项实测可用 |
 | [mimo-audio](mimo-audio/) | 小米 MiMo 音频能力统一客户端（TTS 2.5 预置音色 / ASR 语音识别 / 音色克隆 / 音色设计） | ✅ 4 项全部实测可用 |
+| [moss-audio](moss-audio/) | 模思 MOSS 音频能力统一客户端（单人 TTS / 音色库 / 音色克隆 / 音色设计 / 转写 ASR / 多人对话 TTSD） | ✅ 6 项全部实测可用 |
 
 ## 目录结构规范
 
@@ -24,7 +25,7 @@ skill-name/
 - **API Key 绝不提交到仓库**。已通过 `.gitignore` 忽略所有 `config.json`。
 - 使用前将 `scripts/config.example.json` 复制为 `scripts/config.json` 并填入自己的 Key，
   或通过 `--api-key` 参数传入。
-- doubao-voice 环境变量：`DOUBAO_VOICE_API_KEY`；mimo-audio 环境变量：`MIMO_API_KEY`。
+- doubao-voice 环境变量：`DOUBAO_VOICE_API_KEY`；mimo-audio 环境变量：`MIMO_API_KEY`；moss-audio 环境变量：`MOSS_API_KEY`。
 
 ## 使用
 
